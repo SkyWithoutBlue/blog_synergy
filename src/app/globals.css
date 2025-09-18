@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1220; /* deeper for better contrast */
+    --foreground: #f9fafb; /* brighter text */
+  }
+}
+
+/* Explicit dark-mode override via .dark class for JS theme toggle */
+.dark {
+  --background: #0b1220;
+  --foreground: #f9fafb;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+}
+
+.container-page { 
+  @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8; 
+}
+.btn-primary { 
+  @apply inline-flex items-center justify-center rounded-md bg-black px-4 py-2 text-white transition hover:opacity-90 disabled:opacity-50; 
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center rounded-md border px-4 py-2 transition hover:bg-black/5 dark:hover:bg-white/10; 
+}
+.card { 
+  @apply rounded-xl border border-black/10 bg-white text-zinc-800 shadow-sm transition hover:shadow-md dark:border-white/10 dark:bg-zinc-900/70 dark:text-zinc-100; 
+}
+
+.bg-hero {
+  background-image: radial-gradient(1200px 600px at 0% 0%, rgba(59,130,246,.15), transparent 60%),
+    radial-gradient(1200px 600px at 100% 0%, rgba(236,72,153,.15), transparent 60%);
+}
+
+/* Animated background */
+.animated-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.animated-bg .gradient { position: absolute; inset: -20%; filter: blur(60px); opacity: .6; animation: spinGrad 40s linear infinite; background: conic-gradient(from 0deg at 50% 50%, rgba(59,130,246,.35), rgba(236,72,153,.35), rgba(16,185,129,.35), rgba(59,130,246,.35)); }
+.dark .animated-bg .gradient { opacity: .25; filter: blur(90px); }
+.animated-bg .blob { position: absolute; width: 40vw; height: 40vw; border-radius: 9999px; filter: blur(80px); opacity: .25; }
+.animated-bg .blob.one { background: #60a5fa; left: -10vw; top: 10vh; animation: float1 18s ease-in-out infinite; }
+.animated-bg .blob.two { background: #f472b6; right: -10vw; top: -10vh; animation: float2 22s ease-in-out infinite; }
+.animated-bg .blob.three { background: #34d399; left: 20vw; bottom: -10vh; animation: float3 26s ease-in-out infinite; }
+
+@keyframes spinGrad { to { transform: rotate(360deg) scale(1.1); } }
+@keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(8vw, -6vh); } }
+@keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-6vw, 7vh); } }
+@keyframes float3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(6vw, -5vh); } }
